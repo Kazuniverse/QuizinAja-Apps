@@ -12,9 +12,20 @@ namespace QuizinAja_Apps
 {
     public partial class RegisterForm : Form
     {
+        QuizinAjaEntities db = new QuizinAjaEntities();
         public RegisterForm()
         {
             InitializeComponent();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            var user = userBindingSource.Current as User;
+
+            db.User.Add(user);
+            db.SaveChanges();
+
+            userBindingSource.AddNew();
         }
     }
 }

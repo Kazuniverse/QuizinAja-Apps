@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
@@ -37,9 +38,16 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.quizBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.participantBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.participantNicknameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.timeTakenDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.participantAnswerDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.quizBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.participantBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -65,12 +73,15 @@
             // 
             // comboBox1
             // 
+            this.comboBox1.DataSource = this.quizBindingSource;
+            this.comboBox1.DisplayMember = "Name";
             this.comboBox1.FormattingEnabled = true;
             this.comboBox1.Location = new System.Drawing.Point(55, 42);
             this.comboBox1.Margin = new System.Windows.Forms.Padding(3, 3, 25, 3);
             this.comboBox1.Name = "comboBox1";
             this.comboBox1.Size = new System.Drawing.Size(250, 21);
             this.comboBox1.TabIndex = 3;
+            this.comboBox1.ValueMember = "ID";
             // 
             // label3
             // 
@@ -115,6 +126,7 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(760, 129);
             this.panel1.TabIndex = 7;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // groupBox1
             // 
@@ -129,12 +141,46 @@
             // 
             // dataGridView1
             // 
+            this.dataGridView1.AutoGenerateColumns = false;
+            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.participantNicknameDataGridViewTextBoxColumn,
+            this.timeTakenDataGridViewTextBoxColumn,
+            this.participantAnswerDataGridViewTextBoxColumn});
+            this.dataGridView1.DataSource = this.participantBindingSource;
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView1.Location = new System.Drawing.Point(3, 16);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(754, 262);
             this.dataGridView1.TabIndex = 0;
+            this.dataGridView1.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
+            // 
+            // quizBindingSource
+            // 
+            this.quizBindingSource.DataSource = typeof(QuizinAja_Apps.Quiz);
+            // 
+            // participantBindingSource
+            // 
+            this.participantBindingSource.DataSource = typeof(QuizinAja_Apps.Participant);
+            // 
+            // participantNicknameDataGridViewTextBoxColumn
+            // 
+            this.participantNicknameDataGridViewTextBoxColumn.DataPropertyName = "ParticipantNickname";
+            this.participantNicknameDataGridViewTextBoxColumn.HeaderText = "Name";
+            this.participantNicknameDataGridViewTextBoxColumn.Name = "participantNicknameDataGridViewTextBoxColumn";
+            // 
+            // timeTakenDataGridViewTextBoxColumn
+            // 
+            this.timeTakenDataGridViewTextBoxColumn.DataPropertyName = "TimeTaken";
+            this.timeTakenDataGridViewTextBoxColumn.HeaderText = "TimeTaken";
+            this.timeTakenDataGridViewTextBoxColumn.Name = "timeTakenDataGridViewTextBoxColumn";
+            // 
+            // participantAnswerDataGridViewTextBoxColumn
+            // 
+            this.participantAnswerDataGridViewTextBoxColumn.DataPropertyName = "ParticipantAnswer";
+            this.participantAnswerDataGridViewTextBoxColumn.HeaderText = "ParticipantAnswer";
+            this.participantAnswerDataGridViewTextBoxColumn.Name = "participantAnswerDataGridViewTextBoxColumn";
             // 
             // ViewReportForm
             // 
@@ -146,10 +192,13 @@
             this.Name = "ViewReportForm";
             this.Padding = new System.Windows.Forms.Padding(20);
             this.Text = "ViewReportForm";
+            this.Load += new System.EventHandler(this.ViewReportForm_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.quizBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.participantBindingSource)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -165,5 +214,10 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.BindingSource quizBindingSource;
+        private System.Windows.Forms.DataGridViewTextBoxColumn participantNicknameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn timeTakenDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn participantAnswerDataGridViewTextBoxColumn;
+        private System.Windows.Forms.BindingSource participantBindingSource;
     }
 }

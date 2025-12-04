@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -50,10 +51,25 @@
             this.button2 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.textBox5 = new System.Windows.Forms.TextBox();
+            this.textBox6 = new System.Windows.Forms.TextBox();
+            this.textBox7 = new System.Windows.Forms.TextBox();
+            this.textBox8 = new System.Windows.Forms.TextBox();
+            this.quizBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.questionBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.question1DataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.optionADataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.optionBDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.optionCDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.optionDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.correctAnswerDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.aksi = new System.Windows.Forms.DataGridViewButtonColumn();
             this.groupBox1.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.quizBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.questionBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -88,6 +104,7 @@
             // 
             // textBox1
             // 
+            this.textBox1.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.quizBindingSource, "Name", true));
             this.textBox1.Location = new System.Drawing.Point(5, 79);
             this.textBox1.Margin = new System.Windows.Forms.Padding(3, 3, 10, 15);
             this.textBox1.Name = "textBox1";
@@ -96,6 +113,7 @@
             // 
             // textBox2
             // 
+            this.textBox2.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.quizBindingSource, "Code", true));
             this.textBox2.Location = new System.Drawing.Point(5, 130);
             this.textBox2.Margin = new System.Windows.Forms.Padding(3, 3, 3, 15);
             this.textBox2.Name = "textBox2";
@@ -113,6 +131,7 @@
             // 
             // textBox3
             // 
+            this.textBox3.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.quizBindingSource, "Description", true));
             this.textBox3.Location = new System.Drawing.Point(268, 79);
             this.textBox3.Margin = new System.Windows.Forms.Padding(3, 3, 3, 15);
             this.textBox3.Multiline = true;
@@ -131,6 +150,7 @@
             // 
             // textBox4
             // 
+            this.textBox4.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.questionBindingSource, "Question1", true));
             this.textBox4.Location = new System.Drawing.Point(23, 54);
             this.textBox4.Margin = new System.Windows.Forms.Padding(3, 3, 20, 15);
             this.textBox4.Multiline = true;
@@ -150,6 +170,10 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.textBox8);
+            this.groupBox1.Controls.Add(this.textBox7);
+            this.groupBox1.Controls.Add(this.textBox6);
+            this.groupBox1.Controls.Add(this.textBox5);
             this.groupBox1.Controls.Add(this.dataGridView1);
             this.groupBox1.Controls.Add(this.label7);
             this.groupBox1.Controls.Add(this.button1);
@@ -190,10 +214,9 @@
             this.radioButton1.Location = new System.Drawing.Point(295, 54);
             this.radioButton1.Margin = new System.Windows.Forms.Padding(3, 3, 20, 5);
             this.radioButton1.Name = "radioButton1";
-            this.radioButton1.Size = new System.Drawing.Size(85, 17);
+            this.radioButton1.Size = new System.Drawing.Size(14, 13);
             this.radioButton1.TabIndex = 10;
             this.radioButton1.TabStop = true;
-            this.radioButton1.Text = "radioButton1";
             this.radioButton1.UseVisualStyleBackColor = true;
             // 
             // radioButton2
@@ -202,10 +225,9 @@
             this.radioButton2.Location = new System.Drawing.Point(295, 79);
             this.radioButton2.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
             this.radioButton2.Name = "radioButton2";
-            this.radioButton2.Size = new System.Drawing.Size(85, 17);
+            this.radioButton2.Size = new System.Drawing.Size(14, 13);
             this.radioButton2.TabIndex = 11;
             this.radioButton2.TabStop = true;
-            this.radioButton2.Text = "radioButton2";
             this.radioButton2.UseVisualStyleBackColor = true;
             // 
             // radioButton3
@@ -214,10 +236,9 @@
             this.radioButton3.Location = new System.Drawing.Point(295, 104);
             this.radioButton3.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
             this.radioButton3.Name = "radioButton3";
-            this.radioButton3.Size = new System.Drawing.Size(85, 17);
+            this.radioButton3.Size = new System.Drawing.Size(14, 13);
             this.radioButton3.TabIndex = 12;
             this.radioButton3.TabStop = true;
-            this.radioButton3.Text = "radioButton3";
             this.radioButton3.UseVisualStyleBackColor = true;
             // 
             // radioButton4
@@ -226,20 +247,20 @@
             this.radioButton4.Location = new System.Drawing.Point(295, 129);
             this.radioButton4.Margin = new System.Windows.Forms.Padding(3, 3, 3, 5);
             this.radioButton4.Name = "radioButton4";
-            this.radioButton4.Size = new System.Drawing.Size(85, 17);
+            this.radioButton4.Size = new System.Drawing.Size(14, 13);
             this.radioButton4.TabIndex = 13;
             this.radioButton4.TabStop = true;
-            this.radioButton4.Text = "radioButton4";
             this.radioButton4.UseVisualStyleBackColor = true;
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(403, 47);
+            this.button1.Location = new System.Drawing.Point(506, 45);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(100, 30);
             this.button1.TabIndex = 14;
             this.button1.Text = "button1";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // label7
             // 
@@ -256,11 +277,23 @@
             this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.dataGridView1.AutoGenerateColumns = false;
+            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.question1DataGridViewTextBoxColumn,
+            this.optionADataGridViewTextBoxColumn,
+            this.optionBDataGridViewTextBoxColumn,
+            this.optionCDataGridViewTextBoxColumn,
+            this.optionDDataGridViewTextBoxColumn,
+            this.correctAnswerDataGridViewTextBoxColumn,
+            this.aksi});
+            this.dataGridView1.DataSource = this.questionBindingSource;
             this.dataGridView1.Location = new System.Drawing.Point(23, 165);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(714, 223);
             this.dataGridView1.TabIndex = 16;
+            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
             // button2
             // 
@@ -270,6 +303,7 @@
             this.button2.TabIndex = 17;
             this.button2.Text = "button2";
             this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // button3
             // 
@@ -290,6 +324,87 @@
             this.panel2.Size = new System.Drawing.Size(760, 53);
             this.panel2.TabIndex = 12;
             // 
+            // textBox5
+            // 
+            this.textBox5.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.questionBindingSource, "OptionA", true));
+            this.textBox5.Location = new System.Drawing.Point(313, 51);
+            this.textBox5.Name = "textBox5";
+            this.textBox5.Size = new System.Drawing.Size(172, 20);
+            this.textBox5.TabIndex = 17;
+            // 
+            // textBox6
+            // 
+            this.textBox6.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.questionBindingSource, "OptionB", true));
+            this.textBox6.Location = new System.Drawing.Point(313, 76);
+            this.textBox6.Name = "textBox6";
+            this.textBox6.Size = new System.Drawing.Size(172, 20);
+            this.textBox6.TabIndex = 18;
+            // 
+            // textBox7
+            // 
+            this.textBox7.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.questionBindingSource, "OptionC", true));
+            this.textBox7.Location = new System.Drawing.Point(313, 101);
+            this.textBox7.Name = "textBox7";
+            this.textBox7.Size = new System.Drawing.Size(172, 20);
+            this.textBox7.TabIndex = 19;
+            // 
+            // textBox8
+            // 
+            this.textBox8.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.questionBindingSource, "OptionD", true));
+            this.textBox8.Location = new System.Drawing.Point(313, 126);
+            this.textBox8.Name = "textBox8";
+            this.textBox8.Size = new System.Drawing.Size(172, 20);
+            this.textBox8.TabIndex = 20;
+            // 
+            // quizBindingSource
+            // 
+            this.quizBindingSource.DataSource = typeof(QuizinAja_Apps.Quiz);
+            // 
+            // questionBindingSource
+            // 
+            this.questionBindingSource.DataSource = typeof(QuizinAja_Apps.Question);
+            // 
+            // question1DataGridViewTextBoxColumn
+            // 
+            this.question1DataGridViewTextBoxColumn.DataPropertyName = "Question1";
+            this.question1DataGridViewTextBoxColumn.HeaderText = "Question1";
+            this.question1DataGridViewTextBoxColumn.Name = "question1DataGridViewTextBoxColumn";
+            // 
+            // optionADataGridViewTextBoxColumn
+            // 
+            this.optionADataGridViewTextBoxColumn.DataPropertyName = "OptionA";
+            this.optionADataGridViewTextBoxColumn.HeaderText = "OptionA";
+            this.optionADataGridViewTextBoxColumn.Name = "optionADataGridViewTextBoxColumn";
+            // 
+            // optionBDataGridViewTextBoxColumn
+            // 
+            this.optionBDataGridViewTextBoxColumn.DataPropertyName = "OptionB";
+            this.optionBDataGridViewTextBoxColumn.HeaderText = "OptionB";
+            this.optionBDataGridViewTextBoxColumn.Name = "optionBDataGridViewTextBoxColumn";
+            // 
+            // optionCDataGridViewTextBoxColumn
+            // 
+            this.optionCDataGridViewTextBoxColumn.DataPropertyName = "OptionC";
+            this.optionCDataGridViewTextBoxColumn.HeaderText = "OptionC";
+            this.optionCDataGridViewTextBoxColumn.Name = "optionCDataGridViewTextBoxColumn";
+            // 
+            // optionDDataGridViewTextBoxColumn
+            // 
+            this.optionDDataGridViewTextBoxColumn.DataPropertyName = "OptionD";
+            this.optionDDataGridViewTextBoxColumn.HeaderText = "OptionD";
+            this.optionDDataGridViewTextBoxColumn.Name = "optionDDataGridViewTextBoxColumn";
+            // 
+            // correctAnswerDataGridViewTextBoxColumn
+            // 
+            this.correctAnswerDataGridViewTextBoxColumn.DataPropertyName = "CorrectAnswer";
+            this.correctAnswerDataGridViewTextBoxColumn.HeaderText = "CorrectAnswer";
+            this.correctAnswerDataGridViewTextBoxColumn.Name = "correctAnswerDataGridViewTextBoxColumn";
+            // 
+            // aksi
+            // 
+            this.aksi.HeaderText = "Action";
+            this.aksi.Name = "aksi";
+            // 
             // AddQuizForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -301,12 +416,15 @@
             this.Name = "AddQuizForm";
             this.Padding = new System.Windows.Forms.Padding(20);
             this.Text = "AddQuiz";
+            this.Load += new System.EventHandler(this.AddQuizForm_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.quizBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.questionBindingSource)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -335,5 +453,18 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.BindingSource quizBindingSource;
+        private System.Windows.Forms.BindingSource questionBindingSource;
+        private System.Windows.Forms.TextBox textBox8;
+        private System.Windows.Forms.TextBox textBox7;
+        private System.Windows.Forms.TextBox textBox6;
+        private System.Windows.Forms.TextBox textBox5;
+        private System.Windows.Forms.DataGridViewTextBoxColumn question1DataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn optionADataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn optionBDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn optionCDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn optionDDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn correctAnswerDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewButtonColumn aksi;
     }
 }

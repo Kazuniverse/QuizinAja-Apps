@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -43,6 +44,8 @@
             this.button1 = new System.Windows.Forms.Button();
             this.label8 = new System.Windows.Forms.Label();
             this.linkLabel1 = new System.Windows.Forms.LinkLabel();
+            this.userBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.userBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -77,6 +80,7 @@
             // 
             // textBox1
             // 
+            this.textBox1.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.userBindingSource, "Username", true));
             this.textBox1.Location = new System.Drawing.Point(31, 139);
             this.textBox1.Margin = new System.Windows.Forms.Padding(3, 3, 3, 20);
             this.textBox1.Name = "textBox1";
@@ -85,6 +89,7 @@
             // 
             // textBox2
             // 
+            this.textBox2.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.userBindingSource, "FullName", true));
             this.textBox2.Location = new System.Drawing.Point(31, 195);
             this.textBox2.Margin = new System.Windows.Forms.Padding(3, 3, 3, 20);
             this.textBox2.Name = "textBox2";
@@ -118,6 +123,7 @@
             // 
             // textBox4
             // 
+            this.textBox4.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.userBindingSource, "Password", true));
             this.textBox4.Location = new System.Drawing.Point(377, 139);
             this.textBox4.Margin = new System.Windows.Forms.Padding(3, 3, 3, 20);
             this.textBox4.Name = "textBox4";
@@ -144,6 +150,7 @@
             // 
             // dateTimePicker1
             // 
+            this.dateTimePicker1.DataBindings.Add(new System.Windows.Forms.Binding("Value", this.userBindingSource, "DateOfBirth", true));
             this.dateTimePicker1.Location = new System.Drawing.Point(31, 251);
             this.dateTimePicker1.Margin = new System.Windows.Forms.Padding(3, 3, 3, 30);
             this.dateTimePicker1.Name = "dateTimePicker1";
@@ -159,6 +166,7 @@
             this.button1.TabIndex = 13;
             this.button1.Text = "button1";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // label8
             // 
@@ -178,6 +186,10 @@
             this.linkLabel1.TabIndex = 15;
             this.linkLabel1.TabStop = true;
             this.linkLabel1.Text = "Login";
+            // 
+            // userBindingSource
+            // 
+            this.userBindingSource.DataSource = typeof(QuizinAja_Apps.User);
             // 
             // RegisterForm
             // 
@@ -202,6 +214,7 @@
             this.Name = "RegisterForm";
             this.Padding = new System.Windows.Forms.Padding(20);
             this.Text = "RegisterForm";
+            ((System.ComponentModel.ISupportInitialize)(this.userBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -224,5 +237,6 @@
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.LinkLabel linkLabel1;
+        private System.Windows.Forms.BindingSource userBindingSource;
     }
 }
